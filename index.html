@@ -272,7 +272,7 @@ sub,sup{font-size:.68em;line-height:0}
 [hidden]{display:none!important}
 .ptabs{display:grid}
 .ptabs:not(.is-tabbed){gap:clamp(16px,2.2vw,26px)}
-.ptabs__bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;overflow:hidden}
+.ptabs__bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;overflow:hidden}
 .ptabs__tab{font:inherit;font-family:var(--display);font-weight:720;font-size:clamp(.9rem,1.3vw,1.04rem);line-height:1.25;padding:12px 14px;border:0;border-right:1px solid rgba(255,255,255,.14);background:#1B2550;color:#C9D2EE;cursor:pointer;text-align:center;transition:background-color .15s ease,color .15s ease}
 .ptabs__tab:last-child{border-right:0}
 .ptabs__tab:hover{background:#26326C;color:#FFFFFF}
@@ -305,13 +305,7 @@ button.fig-ph:hover{border-color:#5D6FAE;color:#2B3A78}
 .pcard__body{display:grid;gap:12px;padding:clamp(12px,2vw,20px)}
 .pcard__body img{display:block;width:100%;border-radius:6px}
 .pcard__body .pcard__wide{max-width:900px;justify-self:center}
-.pcard__eels{display:grid;grid-template-columns:140px minmax(0,1fr);gap:clamp(12px,2vw,20px);align-items:center}
-.pcard__strip{display:grid;gap:8px;justify-items:center;text-align:center}
-.pcard__strip p{font-weight:700;font-size:.86rem;line-height:1.3;color:#0E2052}
-.pcard__body .pcard__strip img{width:auto;height:auto;max-width:100%;max-height:300px;border:3px solid #7F7F7F;border-radius:2px}
-.pcard__lead{margin:0;text-align:center;font-family:var(--display);font-weight:750;font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.3;color:#0E2052}
 .pcard__cap{display:block;padding:0 clamp(14px,2vw,20px) clamp(14px,2vw,20px);font-size:.95rem;line-height:1.55;color:#4A5470}
-@media (max-width:760px){.pcard__eels{grid-template-columns:minmax(0,1fr)}.pcard__body .pcard__strip img{max-height:240px}}
 @media (prefers-reduced-motion: reduce){.combo{transition:none}.combo:hover{transform:none}}
 .schem__cta{display:flex;justify-content:center;align-items:center;gap:6px;font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#0E2052;color:#fff;padding:.7em 1em;transition:background-color .18s ease}
 .schem:hover .schem__cta,.combo:hover .schem__cta,.schem:focus-visible .schem__cta,.combo:focus-visible .schem__cta{background:#1D3A8A}
@@ -687,7 +681,7 @@ window.SITE_ANALYTICS_ID = "5dfac403-3f60-4e8f-8359-faed4968ab5f";
           <h3>Do re-entering satellites really emit pure alumina, and how does it affect stratospheric warming and ozone?</h3>
         </div>
         <figure class="figure figure--dark">
-          <img data-src="img/reentry_fig.webp" width="1600" height="880" alt="Illustration of satellite re-entry. A satellite de-orbits above 120 km, is wrapped in a plasma fireball at 100 to 90 km, fragments and ablates at 80 to 60 km, and leaves metal and metal-oxide particles of 10 to 100 nm at 70 to 50 km. Text: over the coming decades, satellite re-entries could inject 130 to 190 Gg of metal into the atmosphere every year, of which 80 to 115 Gg per year is aluminum. A table lists satellite metal mass fractions: aluminum 36.7 percent, copper 7.2, titanium 4.6, other metals 13.2, total metal 61.7. An inset shows an elemental map of an Al-core, Al2O3-shell laboratory analogue made by atomic layer deposition." loading="lazy">
+          <img data-src="img/reentry_poster.webp" width="1600" height="846" alt="Illustration of satellite re-entry. A satellite de-orbits above 120 km, is wrapped in a plasma fireball at 100 to 90 km, fragments and ablates at 80 to 60 km, and leaves metal and metal-oxide particles of 10 to 100 nm at 70 to 50 km. Text: over the coming decades, satellite re-entries could inject 130 to 180 Gg of metal into the atmosphere every year, of which 80 to 110 Gg per year is aluminum. A table lists metal mass fractions as a percentage of satellite mass: aluminum 36.0, copper 6.9, titanium 4.3, other metals 11, total metal 58.2. An inset shows a particle with an Al core and an Al2O3 shell." loading="lazy">
         </figure>
         <div class="figrow figrow--box">
           <button class="schem" type="button" id="openBoxModel" data-dialog="boxModel" aria-haspopup="dialog" aria-controls="boxModel">
@@ -723,48 +717,33 @@ window.SITE_ANALYTICS_ID = "5dfac403-3f60-4e8f-8359-faed4968ab5f";
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
           </button>
         <div class="krgrid" role="group" aria-labelledby="krgrid-label">
-          <p class="kr__label" id="krgrid-label">Key results · three figures below</p>
+          <p class="kr__label" id="krgrid-label">Key results · two figures below</p>
           <ol class="krgrid__list">
-            <li><button class="krgrid__item" type="button" data-tab-target="pt-eels"><span class="krgrid__num" aria-hidden="true">1</span><span class="krgrid__text"><b>Interface plasmons</b> form between the Al core and Al<sub>2</sub>O<sub>3</sub> shell (near 7&nbsp;eV), boosting absorption.</span><span class="krgrid__go">EELS ↓</span></button></li>
-            <li><button class="krgrid__item" type="button" data-tab-target="pt-optics"><span class="krgrid__num" aria-hidden="true">2</span><span class="krgrid__text">Core–shell particles absorb <b>30–910 times more sunlight</b> per unit mass than Al<sub>2</sub>O<sub>3</sub>.</span><span class="krgrid__go">Optics ↓</span></button></li>
-            <li><button class="krgrid__item" type="button" data-tab-target="pt-socol"><span class="krgrid__num" aria-hidden="true">3</span><span class="krgrid__text">100&nbsp;Gg/yr of these particles <b>warms the lower stratosphere by up to 1.6&nbsp;K</b>, slows the Brewer–Dobson circulation and redistributes ozone.</span><span class="krgrid__go">SOCOL-AER ↓</span></button></li>
+            <li><button class="krgrid__item" type="button" data-tab-target="pt-optics"><span class="krgrid__num" aria-hidden="true">1</span><span class="krgrid__text">With metallic Al cores, these particles absorb <b>about two orders of magnitude more sunlight</b> per unit mass than Al<sub>2</sub>O<sub>3</sub>.</span><span class="krgrid__go">Optics ↓</span></button></li>
+            <li><button class="krgrid__item" type="button" data-tab-target="pt-socol"><span class="krgrid__num" aria-hidden="true">2</span><span class="krgrid__text">Re-entry emissions of 123–199&nbsp;Gg/yr <b>warm the stratosphere by +0.72 to +1.01&nbsp;K</b> (global mean, 16–50&nbsp;km).</span><span class="krgrid__go">SOCOL-AER ↓</span></button></li>
           </ol>
         </div>
         <div class="ptabs" data-tabs>
           <div class="ptabs__bar" role="tablist" aria-label="From particle analogues to climate response" hidden>
-            <button class="ptabs__tab" type="button" role="tab" id="pt-eels" aria-controls="pp-eels" aria-selected="true"><span class="ptabs__num" aria-hidden="true">1</span>Electron energy loss spectroscopy</button>
-            <button class="ptabs__tab" type="button" role="tab" id="pt-optics" aria-controls="pp-optics" aria-selected="false" tabindex="-1"><span class="ptabs__num" aria-hidden="true">2</span>Optical properties of single particles</button>
-            <button class="ptabs__tab" type="button" role="tab" id="pt-socol" aria-controls="pp-socol" aria-selected="false" tabindex="-1"><span class="ptabs__num" aria-hidden="true">3</span>SOCOL-AER climate simulation</button>
+            <button class="ptabs__tab" type="button" role="tab" id="pt-optics" aria-controls="pp-optics" aria-selected="true"><span class="ptabs__num" aria-hidden="true">1</span>Optical properties of single particles</button>
+            <button class="ptabs__tab" type="button" role="tab" id="pt-socol" aria-controls="pp-socol" aria-selected="false" tabindex="-1"><span class="ptabs__num" aria-hidden="true">2</span>SOCOL-AER climate simulation</button>
           </div>
-          <figure class="pcard" id="pp-eels">
-            <h4 class="combo__title">Electron energy loss spectroscopy signal</h4>
-            <div class="pcard__body">
-              <div class="pcard__eels">
-                <div class="pcard__strip">
-                  <p>Interface forms between the Al core and Al<sub>2</sub>O<sub>3</sub> shell</p>
-                  <img data-src="img/eels_strip.webp" width="220" height="739" alt="Edge of the elemental map of a laboratory Al-core, Al2O3-shell particle: a blue Al core ringed by a green and yellow oxide shell, with dashed and dotted lines marking the outer and inner shell boundaries." loading="lazy">
-                </div>
-                <img data-src="img/ipr_eels.webp" width="980" height="360" alt="Electron energy-loss spectra across an aluminum-core, alumina-shell particle, normalized to the aluminum bulk plasmon. Peaks appear for Al/AlOx interface plasmons near 7 eV, the Al bulk plasmon near 15 eV and AlOx bulk plasmons near 23 eV; an inset shows the particle and the scan positions." loading="lazy">
-              </div>
-              <p class="pcard__lead">Interface plasmon resonance (IPR) enhances absorption</p>
-            </div>
-            <figcaption class="pcard__cap">Spectra of a laboratory Al-core/AlO<sub>x</sub>-shell particle, normalized to the Al bulk plasmon, show Al/AlO<sub>x</sub> interface plasmons near 7&nbsp;eV beside the Al and AlO<sub>x</sub> bulk plasmons.</figcaption>
-          </figure>
           <figure class="pcard" id="pp-optics">
-            <h4 class="combo__title">Optical properties of single particles (<i>D</i><sub>p</sub> = 100&nbsp;nm)</h4>
-            <p class="pcard__sub"><i>f</i><sub>Al₂O₃</sub>: fraction of Al converted to Al<sub>2</sub>O<sub>3</sub> shell</p>
+            <h4 class="combo__title">Optical properties of single particles</h4>
+            <p class="pcard__sub">Ablated Al remaining metallic: share of the particle’s aluminium left unreacted in the Al core</p>
             <div class="pcard__body">
-              <img data-src="img/ssa_mac.webp" width="1116" height="479" alt="Single-scattering albedo and mass absorption cross-section from 250 to 1000 nm for pure Al, Al-bulk cores and Al-bulk-plus-IPR cores with alumina fractions of 0.54 and 0.88, and pure Al2O3. With IPR the albedo falls to about 0.1 to 0.5, while pure Al2O3 stays near 1." loading="lazy">
+              <img class="pcard__wide" data-src="img/ssa_mac_maps.webp" width="1400" height="1166" alt="Four-panel figure. a and b: maps of single-scattering albedo and mass absorption cross-section at 550 nm against the share of ablated Al remaining metallic (0 to 100%) and particle diameter (5 to 150 nm), with the re-entry plume model's median, 25th–75th and 10th–90th percentile bands near 12 to 37% metallic Al; albedo stays low below about 50 nm. c and d: albedo and mass absorption spectra from 250 to 3000 nm for 100 nm and 10 nm Al-core, Al2O3-shell particles, compared with Al2O3-only particles of the same diameters, which scatter far more and absorb far less. An inset gives solar-averaged mass absorption of about 0.4 (100 nm) and 0.1 (10 nm) square metres per gram, against about 0.002 for Al2O3 alone." loading="lazy">
             </div>
-            <figcaption class="pcard__cap">Single-scattering albedo (SSA, left) and mass absorption cross-section (MAC, right) of core–shell particles, compared with pure Al and pure Al<sub>2</sub>O<sub>3</sub>. These particles absorb <b>30–910 times more sunlight per unit mass</b> than Al<sub>2</sub>O<sub>3</sub>.</figcaption>
+            <figcaption class="pcard__cap">Single-scattering albedo (SSA) and mass absorption cross-section (MAC) of Al-core/Al<sub>2</sub>O<sub>3</sub>-shell particles. <b>a–b:</b> SSA and MAC at 550&nbsp;nm across particle diameter and the share of Al left metallic, with the re-entry plume model’s range shaded. <b>c–d:</b> spectra for 100&nbsp;nm and 10&nbsp;nm particles against Al<sub>2</sub>O<sub>3</sub>-only particles of the same size. With metallic cores, these particles absorb <b>about two orders of magnitude more sunlight per unit mass</b> than Al<sub>2</sub>O<sub>3</sub> (solar-averaged MAC, inset in d).</figcaption>
           </figure>
           <figure class="pcard" id="pp-socol">
             <h4 class="combo__title">SOCOL-AER aerosol–chemistry–climate simulation</h4>
-            <p class="pcard__sub">100&nbsp;Gg/yr of core–shell particles (<i>D</i><sub>p</sub> = 100&nbsp;nm) injected at 59–72&nbsp;km, core modeled as Al<sub>bulk</sub> only</p>
+            <p class="pcard__sub">100&nbsp;nm particles injected at 59–71.5&nbsp;km between 55°N and 55°S; maps for 100&nbsp;Gg/yr (0.1&nbsp;Mt/yr)</p>
             <div class="pcard__body">
-              <img class="pcard__wide" data-src="img/socol4.webp" width="1016" height="697" alt="Four latitude–pressure maps from SOCOL-AER for alumina fractions of 0.88 (left) and 0.54 (right). Top row, temperature change: warming in the lower stratosphere and at high latitudes, stronger for the lower alumina fraction. Bottom row, ozone change: increases in the northern lower stratosphere and decreases at high southern latitudes near 100 to 200 hPa." loading="lazy">
+              <img class="pcard__wide" data-src="img/socol_T_SW_LW.webp" width="1600" height="1019" alt="Nine latitude–altitude maps from SOCOL-AER, 10 to 65 km, for pure Al2O3 particles and for particles with 12% and 46% of their aluminium remaining metallic. Top row, temperature change: warming in the lower stratosphere for all three, spreading through the stratosphere and mesosphere and reaching about 1.8 K as more Al stays metallic. Middle row, shortwave heating rate: increases above about 20 km with metallic Al, largest near 60 km. Bottom row, longwave heating rate: cooling near the top of the domain that partly offsets the shortwave heating." loading="lazy">
+              <img class="pcard__wide" data-src="img/socol_injection_dT.webp" width="1200" height="694" alt="Global-mean temperature change from 16 to 50 km against particle injection rate, both on log scales. At 0.1 Mt per year: +0.47 K for pure Al2O3, +0.65 K with 12% of Al metallic and +0.82 K with 46%; at 1 Mt per year: +2.26 K and +4.34 K. The re-entry plume model's range, 12 to 37% of Al metallic at 123 to 199 Gg per year, gives +0.72 to +1.01 K, with a median of +0.87 K at 156 Gg per year. A SOCOL-AER reference for 5 Mt per year of pure 240 nm Al2O3 near 20 km gives +0.34 K." loading="lazy">
             </div>
-            <figcaption class="pcard__cap">Change in temperature (Δ<i>T</i>, top) and ozone (ΔO<sub>3</sub>, bottom) by latitude and altitude for <i>f</i><sub>Al₂O₃</sub> = 0.88 (left) and 0.54 (right). Chemistry–climate simulations (SOCOL-AER, with collaborators) show the extra heating also slows the Brewer–Dobson circulation and redistributes ozone.</figcaption>
+            <figcaption class="pcard__cap"><b>Top:</b> change in temperature (Δ<i>T</i>) and in shortwave (SW) and longwave (LW) heating rates for pure Al<sub>2</sub>O<sub>3</sub> and for particles with 12% and 46% of their aluminium left metallic; stippling marks significant changes. Metallic cores add shortwave heating through the upper stratosphere and mesosphere, partly offset by longwave cooling. <b>Bottom:</b> global-mean Δ<i>T</i> over 16–50&nbsp;km against injection rate. At 100&nbsp;Gg/yr, metallic cores raise the warming from +0.47&nbsp;K (pure Al<sub>2</sub>O<sub>3</sub>) to +0.65–0.82&nbsp;K; the re-entry plume model’s median case gives <b>+0.87&nbsp;K</b> (+0.75 to +0.98&nbsp;K, interquartile range).</figcaption>
           </figure>
         </div>
         <div class="project__side">
